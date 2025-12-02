@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editar Perfil - PetFlow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    [vw-access-button] {
+  background-color: #ffcc00 !important; /* amarelo */
+  border: 3px solid #d4a017 !important; /* laranja escuro */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+}
+
+/* Ícone dentro do botão */
+[vw-access-button] .access-button {
+  filter: brightness(0) invert(1) !important; /* deixa o ícone branco */
+}
+
+/* Quando o mouse passa por cima */
+[vw-access-button]:hover {
+  background-color: #d4a017 !important;
+  border-color: #ffcc00 !important;
+  transform: scale(1.05);
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url(https://images.tcdn.com.br/img/img_prod/620948/papel_de_parede_adesivo_patinhas_de_cachorro_animais_ossos_preto_branco_e_azul_ssan_039_1993_1_e1f382dc9f94b980e854d23c24d4af70.jpg);
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #222;
+    }
+
+    header, footer {
+      background: #c99a00;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    footer {
+      position: static;
+      bottom: 0;
+      justify-content: center;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-img {
+      height: 120px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    .auth-buttons a {
+      background-color: #ffffff;
+      color: #c99a00;
+      border: 1.5px solid #c99a00;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(255, 166, 0, 0.5);
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .auth-buttons a:hover,
+    .auth-buttons a:focus {
+      background-color: #ffcc00;
+      color: #000;
+      box-shadow: 0 4px 14px rgba(255, 204, 0, 0.7);
+      outline: none;
+    }
+
+    main {
+      flex-grow: 1;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center; /* Alinha verticalmente */
+      background: rgba(255,255,255,0.6);
+      min-height: calc(100vh - 120px); /* altura total da tela menos header+footer (~60px cada) */
+    }
+
+    .edit-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #c99a00;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .edit-container input[type="text"],
+    .edit-container input[type="email"],
+    .edit-container input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .edit-container button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #c99a00, #ffcc00);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(201, 154, 0, 0.35);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .edit-container button:hover {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="assets/img/logo.png" alt="Logo PetFlow" class="logo-img" /></a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="perfil.html">Perfil</a>
+      <a href="login.html">Sair</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="edit-container">
+      <label for="photoInput">
+        <img src="https://via.placeholder.com/150" alt="Foto Perfil" id="photoPreview" class="profile-pic" />
+      </label>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" />
+
+      <input type="text" id="nameInput" placeholder="Seu nome" />
+      <input type="email" id="emailInput" placeholder="Seu e-mail" />
+
+      <!-- Campos para editar a senha -->
+      <input type="password" id="passwordInput" placeholder="Nova senha" />
+      <input type="password" id="confirmPasswordInput" placeholder="Confirme a nova senha" />
+
+      <button id="saveBtn">Salvar Alterações</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span tabindex="0">TCC 2025</span></p>
+  </footer>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+    const saveBtn = document.getElementById('saveBtn');
+
+    photoPreview.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          photoPreview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    saveBtn.addEventListener('click', () => {
+      // Validação de senha
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        alert('As senhas não coincidem. Por favor, verifique e tente novamente.');
+        return;
+      }
+
+      const perfil = {
+        nome: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        foto: photoPreview.src,
+        senha: passwordInput.value ? passwordInput.value : null // salva a senha só se foi digitada
+      };
+
+      localStorage.setItem('perfilPetFlow', JSON.stringify(perfil));
+      localStorage.setItem('profileImage', photoPreview.src); // Atualiza a imagem global
+
+      alert('Perfil salvo com sucesso!');
+
+      // Limpa os campos de senha após salvar
+      passwordInput.value = '';
+      confirmPasswordInput.value = '';
+    });
+
+    // Carrega dados do localStorage ao abrir a página
+    document.addEventListener('DOMContentLoaded', () => {
+      const dados = JSON.parse(localStorage.getItem('perfilPetFlow'));
+      const imagemSeparada = localStorage.getItem('profileImage');
+
+      if (dados) {
+        nameInput.value = dados.nome || '';
+        emailInput.value = dados.email || '';
+        if (dados.foto) {
+          photoPreview.src = dados.foto;
+        } else if (imagemSeparada) {
+          photoPreview.src = imagemSeparada;
+        }
+      } else if (imagemSeparada) {
+        photoPreview.src = imagemSeparada;
+      }
+    });
+
+        (function(d){
+    var s = d.createElement("script");
+    s.setAttribute("data-account", "YOUR-ACCOUNT-ID");
+
+    /* PERSONALIZAÇÃO */
+    s.setAttribute("data-position", "bottom-right");   // posição discreta
+    s.setAttribute("data-size", "small");              // botão reduzido
+    s.setAttribute("data-icon", "accessibility");      // ícone minimalista
+    s.setAttribute("data-color", "#FFD700");           // amarelo PetFlow
+    s.setAttribute("data-type", "2");                  // estilo minimalista
+
+    s.src = "https://cdn.userway.org/widget.js";
+    (d.body || d.head).appendChild(s);
+})(document);
+</script>
+  </script>
+  <!-- VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+  
+  <noscript>Ative o JavaScript para acessar o recurso de acessibilidade.</noscript>
+  
+</body>
+</html>

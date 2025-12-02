@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro - PetFlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    [vw-access-button] {
+  background-color: #ffcc00 !important; /* amarelo */
+  border: 3px solid #d4a017 !important; /* laranja escuro */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+}
+
+/* Ícone dentro do botão */
+[vw-access-button] .access-button {
+  filter: brightness(0) invert(1) !important; /* deixa o ícone branco */
+}
+
+/* Quando o mouse passa por cima */
+[vw-access-button]:hover {
+  background-color: #d4a017 !important;
+  border-color: #ffcc00 !important;
+  transform: scale(1.05);
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Urbanist', sans-serif;
+      background-color: #f5f8fa;
+      color: #333;
+    }
+
+    header {
+      background-color:  #c99a00;
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo img {
+      height: 130px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .auth-buttons a {
+  background-color: #ffffff;
+  color: #c99a00;
+  border: 1.5px solid #c99a00;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(255, 166, 0, 0.5);
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-buttons a:hover,
+.auth-buttons a:focus {
+  background-color: #ffcc00;
+  color: #000;
+  box-shadow: 0 4px 14px rgba(255, 204, 0, 0.7);
+  outline: none;
+}
+
+    main {
+      display: flex;
+      flex-direction: row;
+      min-height: calc(100vh - 80px); /* altura mínima para ocupar a tela */
+      overflow-y: auto; /* permitir scroll se precisar */
+    }
+
+    .left-image {
+      flex: 1;
+      background: url('https://cdn.prod.website-files.com/6165a581b7f0857cdb71f925/62ed285f77e3f75af73e0a9e_feeding-of-hungry-dog-2021-08-27-17-19-02-utc%20(1).jpg') no-repeat center center;
+      background-size: cover;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .left-image {
+        display: block;
+      }
+    }
+
+    .register-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px; /* reduzido o padding para caber melhor */
+      box-sizing: border-box;
+      min-height: calc(100vh - 80px - 40px); /* garante que fique dentro da área visível */
+    }
+
+    .form-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 26px;
+      color: #c99a00;
+    }
+
+    .logo-imglogin {
+      width: 100px;
+      display: block;
+      margin: 0 auto 20px auto;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .input-field:focus {
+      border-color: #c99a00;
+      outline: none;
+    }
+
+    .register-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #c99a00, #ffcc00);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(201, 154, 0, 0.35);
+  transition: all 0.3s ease-in-out;
+}
+
+.register-btn:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 204, 0, 0.5);
+}
+
+    .google-login {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .google-btn {
+  background: #fff;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #444;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.google-btn:hover {
+  background-color: #f7f7f7;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+    .google-btn img {
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+    }
+
+    .auth-links {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .auth-links a {
+      margin: 0 10px;
+      font-size: 14px;
+      color: #c99a00;
+      text-decoration: none;
+    }
+
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #c99a00;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    /* Responsividade aprimorada para telas menores */
+   @media (max-width: 480px) {
+  .form-box {
+    padding: 30px 20px;
+    border-radius: 0;
+  }
+
+
+      .logo img {
+        height: 80px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        padding: 0;
+      }
+
+      .auth-buttons {
+        margin-top: 12px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 2px 8px rgba(0, 204, 44, 0.5);
+      }
+
+      .auth-buttons a {
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 204, 44, 0.5);
+      }
+
+      main {
+        flex-direction: column;
+      }
+
+      .left-image {
+        display: none !important;
+      }
+
+      .register-container {
+        padding: 20px 12px;
+        min-height: auto;
+      }
+
+      .form-box {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 16px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.3s;
+}
+
+.form-box:hover {
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.1);
+}
+.form-box h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #c99a00;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+     
+      .register-btn {
+        font-size: 15px;
+        padding: 12px;
+      }
+
+      footer {
+        font-size: 12px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="#"><img src="assets/img/logo.png" alt="PetFlow Logo"></a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="cadastro.html">Cadastro</a>
+      <a href="login.html">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="left-image"></div>
+    <div class="register-container">
+      <div class="form-box">
+        <h2>Crie sua conta</h2>
+        <img src="assets/img/logo.png" alt="Logo do PetFlow" class="logo-imglogin" />
+        <form id="cadastroForm">
+          <input type="text" id="nome" name="nome" placeholder="Nome completo" class="input-field" required>
+          <input type="email" id="email" name="email" placeholder="E-mail" class="input-field" required>
+          <input type="text" id="username" name="username" placeholder="Nome de usuário" class="input-field" required>
+          <input type="password" id="password" name="password" placeholder="Senha" class="input-field" required>
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirmar senha" class="input-field" required>
+          <button type="submit" class="register-btn">Cadastrar</button>
+        </form>
+        <div class="google-login">
+          <p>Ou entre com</p>
+          <br>
+          <button class="google-btn" id="google-login-btn">
+            <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google" />
+          </button>
+        </div>
+        <div class="auth-links">
+          <a href="login.html">Já possui uma conta?</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; TCC 2025 - PetFlow</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("cadastroForm");
+
+      form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const nome = form.nome.value.trim();
+        const email = form.email.value.trim();
+        const username = form.username.value.trim();
+        const password = form.password.value;
+        const confirmPassword = form["confirm-password"].value;
+
+        if (password !== confirmPassword) {
+          alert("As senhas não coincidem!");
+          return;
+        }
+
+        // Verifica se o username ou email já existem
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        if (usuarios.some(u => u.username === username)) {
+          alert("Nome de usuário já existe.");
+          return;
+        }
+        if (usuarios.some(u => u.email === email)) {
+          alert("E-mail já cadastrado.");
+          return;
+        }
+
+        const usuario = { nome, email, username, password };
+        usuarios.push(usuario);
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+        alert("Cadastro realizado com sucesso!");
+
+        window.location.href = "login.html";
+      });
+    });
+  </script>
+
+  <!-- Script de acessibilidade (mantido) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const saibaMaisBtn = document.getElementById('saiba-mais-btn');
+      const daltonismoBtn = document.getElementById('toggle-daltonismo');
+      const header = document.querySelector('header');
+      const footer = document.querySelector('footer');
+
+      let daltonismoAtivo = false;
+
+      if (daltonismoBtn) {
+        daltonismoBtn.addEventListener('click', () => {
+          daltonismoAtivo = !daltonismoAtivo;
+          if (daltonismoAtivo) {
+            document.body.style.filter = 'grayscale(0.6) contrast(1.2)';
+            header.style.backgroundColor = '#2e2e2e';
+            footer.style.backgroundColor = '#2e2e2e';
+          } else {
+            document.body.style.filter = 'none';
+            header.style.backgroundColor = '#00ccff';
+            footer.style.backgroundColor = '#00add8';
+          }
+        });
+      }
+
+      if (saibaMaisBtn) {
+        saibaMaisBtn.addEventListener('mouseleave', () => {
+          if (!daltonismoAtivo) {
+            header.style.backgroundColor = '#00ccff';
+            footer.style.backgroundColor = '#00add8';
+          }
+        });
+      }
+
+      (function(d){
+        var s = d.createElement("script");
+        s.setAttribute("data-account", "INSIRA_SEU_CÓDIGO_USERWAY_AQUI");
+        s.setAttribute("src", "https://cdn.userway.org/widget.js");
+        (d.body || d.head).appendChild(s);
+      })(document);
+    });
+  </script>
+
+  <script type="module">
+    import { createUser } from './firebase.js'; // Caminho para o seu arquivo firebase.js
+
+    const cadastroForm = document.getElementById('cadastroForm');
+    const nomeInput = document.getElementById('nome');
+    const emailInput = document.getElementById('email');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    cadastroForm.addEventListener('submit', async (event) => {
+      event.preventDefault(); // Previne o comportamento padrão do formulário
+
+      const nome = nomeInput.value;
+      const email = emailInput.value;
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+
+      try {
+        const user = await createUser(email, password);
+        alert('Cadastro bem-sucedido! Bem-vindo, ' + nome);
+        
+        // Redirecionar o usuário para a página de login ou home
+        window.location.href = 'login.html'; // Ou qualquer outra página que você desejar
+      } catch (error) {
+        alert("Erro ao cadastrar: " + error.message);
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQQ_L_Z9BXst2wv4SOZjGSZfUFyonbT6o",
+      authDomain: "pet-flow-f1ca3.firebaseapp.com",
+      projectId: "pet-flow-f1ca3",
+      storageBucket: "pet-flow-f1ca3.appspot.com",
+      messagingSenderId: "328057831382",
+      appId: "1:328057831382:web:d4462a33e1355b657dae77",
+      measurementId: "G-1VTV9MGT6L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    auth.languageCode = 'pt';
+    const analytics = getAnalytics(app);
+    const provider = new GoogleAuthProvider();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const googleLogin = document.getElementById("google-login-btn");
+      if (googleLogin) {
+        googleLogin.addEventListener("click", () => {
+          signInWithPopup(auth, provider)
+            .then((result) => {
+              const user = result.user;
+              console.log("Usuário autenticado:", user);
+              window.location.href = "editarperfil.html";
+            })
+            .catch((error) => {
+              console.error("Erro no login com Google:", error.message);
+              alert("Erro no login com Google: " + error.message);
+            });
+        });
+      }
+    });
+  </script>
+  </script>
+  <!-- VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+  <script>    (function(d){
+    var s = d.createElement("script");
+    s.setAttribute("data-account", "YOUR-ACCOUNT-ID");
+
+    /* PERSONALIZAÇÃO */
+    s.setAttribute("data-position", "bottom-right");   // posição discreta
+    s.setAttribute("data-size", "small");              // botão reduzido
+    s.setAttribute("data-icon", "accessibility");      // ícone minimalista
+    s.setAttribute("data-color", "#FFD700");           // amarelo PetFlow
+    s.setAttribute("data-type", "2");                  // estilo minimalista
+
+    s.src = "https://cdn.userway.org/widget.js";
+    (d.body || d.head).appendChild(s);
+})(document);
+</script></script>
+  
+  <noscript>Ative o JavaScript para acessar o recurso de acessibilidade.</noscript>
+  
+
+</body>
+</html>

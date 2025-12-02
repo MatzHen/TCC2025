@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PetFlow</title>
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+:root {
+  --primary: #d4a017;
+  --primary-light: #f5cb42;
+  --dark: #222;
+  --light: #f8f9fa;
+  --text: #333;
+  --text-light: #555;
+  --radius: 10px;
+  --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  background-color: var(--light);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* LINKS */
+a { color: inherit; text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--primary-light); text-decoration: underline; }
+
+/* HEADER */
+header {
+  background: var(--primary);
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo a { font-size: 32px; font-weight: 700; color: #fff; display: flex; align-items: center; }
+.logo-img { height: 120px; margin-right: 10px; }
+
+nav ul { display: flex; gap: 25px; list-style: none; }
+nav ul li a { font-weight: 600; font-size: 16px; color: white; padding: 6px 12px; border-radius: var(--radius); }
+nav ul li a:hover { background-color: #fff; color: var(--primary); }
+
+.auth-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.auth-buttons a {
+  background-color: #fff;
+  color: var(--primary);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  transition: var(--transition);
+}
+.auth-buttons a:hover { background-color: var(--primary-light); color: #000; }
+
+/* HERO */
+.hero {
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 140px 20px 100px;
+  text-align: center;
+  border-radius: var(--radius);
+  margin: 30px auto 60px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.5s ease-in-out;
+  opacity: 1;
+}
+.hero h1 { font-size: 56px; font-weight: 700; margin-bottom: 15px; text-shadow: 1px 1px 6px rgba(0,0,0,0.4); }
+.hero p { font-size: 22px; margin-bottom: 30px; text-shadow: 1px 1px 4px rgba(0,0,0,0.4); }
+.hero .btn {
+  padding: 14px;
+  background: linear-gradient(90deg, #c99a00, #ffcc00);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(201, 154, 0, 0.35);
+  transition: var(--transition);
+}
+.hero .btn:hover { background-color: var(--primary-light); color: #000; }
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 10px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.hero-arrow:hover { background-color: rgba(0, 0, 0, 0.5); }
+.hero-arrow.left { left: 20px; }
+.hero-arrow.right { right: 20px; }
+
+/* CARDS */
+.games { text-align: center; margin-bottom: 60px; }
+.game-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  width: 280px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: var(--transition);
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+.card img { width: 100%; height: auto; display: block; }
+
+/* SOBRE */
+.sobre-wrapper {
+  background-color: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  margin: 60px auto;
+  padding: 40px;
+  max-width: 1000px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.sobre-wrapper:hover { transform: scale(1.01); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); }
+.sobre-section { text-align: center; margin-bottom: 30px; }
+.sobre-section h1 { font-size: 36px; color: var(--primary); margin-bottom: 10px; }
+.sobre-section p { font-size: 18px; color: var(--text-light); }
+.text-image-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+.text-container { flex: 1; min-width: 280px; }
+.text-container h2 { color: var(--primary); font-size: 28px; margin-bottom: 15px; }
+.text-container p { font-size: 16px; color: var(--text-light); line-height: 1.6; }
+.image-container { flex: 1; min-width: 280px; text-align: center; }
+.image-container img { width: 100%; border-radius: var(--radius); transition: transform 0.3s ease; }
+.image-container img:hover { transform: scale(1.03); }
+
+/* MONTAGEM */
+.montagem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+.montagem-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: var(--transition);
+  text-align: center;
+  padding-bottom: 15px;
+}
+.montagem-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+.montagem-card img,
+.montagem-card video { width: 100%; border-bottom: 4px solid var(--primary); object-fit: cover; }
+.montagem-card h3 { margin-top: 12px; color: var(--primary); font-size: 20px; }
+.montagem-card p { color: var(--text-light); font-size: 15px; margin: 10px 15px; }
+
+.ver-mais-container { display: flex; justify-content: center; margin-top: 30px; }
+#verMaisBtn {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+#verMaisBtn:hover {
+  background-color: #fff;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+.hidden { display: none; }
+
+/* NOVA ÁREA COMPONENTES */
+.componentes-wrapper {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 30px;
+  text-align: left;
+}
+.componentes-wrapper h2 { color: var(--primary); margin-bottom: 10px; }
+.componentes-wrapper ul { list-style: disc; padding-left: 20px; }
+.componentes-wrapper li { margin-bottom: 5px; color: var(--text-light); }
+
+/* MODELO 3D INDIVIDUAL */
+#modelo3D {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  text-align: center;
+}
+#modelo3D h1 { font-size: 36px; color: var(--primary); margin-bottom: 15px; }
+#modelo3D p { font-size: 18px; color: var(--text-light); margin-bottom: 30px; }
+.estrutura-3d model-viewer,
+#container3D { width: 100%; height: 500px; max-width: 1200px; margin: auto; display: block; }
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 40px; }
+  .hero p { font-size: 18px; }
+  .text-image-container { flex-direction: column; }
+  .logo-img { width: 100px; }
+  .card { width: 90%; }
+  #modelo3D, .estrutura-3d model-viewer, #container3D { height: 400px; }
+  .componentes-wrapper { flex-direction: column; gap: 20px; }
+}
+[vw-access-button] {
+  background-color: #ffcc00 !important; /* amarelo */
+  border: 3px solid #d4a017 !important; /* laranja escuro */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+}
+
+/* Ícone dentro do botão */
+[vw-access-button] .access-button {
+  filter: brightness(0) invert(1) !important; /* deixa o ícone branco */
+}
+
+/* Quando o mouse passa por cima */
+[vw-access-button]:hover {
+  background-color: #d4a017 !important;
+  border-color: #ffcc00 !important;
+  transform: scale(1.05);
+}
+.ilustrativa {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.ilustrativa-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.ilustrativa-card img {
+  width: 100%;
+  height: 300px; /* ou o tamanho que preferir */
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.ilustrativa-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: var(--transition);
+  border-bottom: 4px solid var(--primary);
+}
+
+.ilustrativa-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.ilustrativa-card img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+.ilustrativa-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.download-pdf {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.download-pdf h2 {
+  color: var(--primary);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.download-pdf p {
+  font-size: 18px;
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+
+.download-btn {
+  display: inline-block;
+  padding: 14px 35px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  border-radius: var(--radius);
+  font-size: 18px;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.download-btn:hover {
+  background: var(--primary-light);
+  color: #000;
+  transform: translateY(-3px);
+}
+/* 🌟 RESPONSIVIDADE GERAL */
+@media (max-width: 1024px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .auth-buttons {
+    justify-content: center;
+  }
+}
+
+/* 📱 RESPONSIVO PARA CELULAR */
+@media (max-width: 768px) {
+  /* HEADER */
+  .logo-img {
+    height: 80px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .auth-buttons a {
+    padding: 8px 16px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 15px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-arrow {
+    font-size: 24px;
+    padding: 6px 9px;
+  }
+
+  /* CARDS */
+  .game-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  /* SOBRE */
+  .text-image-container {
+    flex-direction: column;
+  }
+
+  .text-container,
+  .image-container {
+    width: 100%;
+  }
+
+  /* MONTAGEM */
+  .montagem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* COMPONENTES */
+  .componentes-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* MODELO 3D */
+  #modelo3D,
+  .estrutura-3d model-viewer,
+  #container3D {
+    height: 320px !important;
+  }
+
+  /* ÁREA ILUSTRATIVA */
+  .ilustrativa-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ilustrativa-card img {
+    height: auto;
+  }
+
+  /* DOWNLOAD PDF */
+  .download-pdf {
+    padding: 25px;
+  }
+
+  .download-btn {
+    width: 100%;
+  }
+
+  /* FOOTER */
+  footer p {
+    text-align: center;
+    font-size: 14px;
+  }
+}
+
+/* EXTRA — Ajuste para telas muito pequenas */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .logo-img {
+    height: 60px;
+  }
+
+  .download-btn {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+}
+footer {
+      background: #c99a00;
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    footer span:hover,
+    footer span:focus {
+      color: #ffcc00;
+      cursor: pointer;
+      outline: none;
+      transition: color 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <a href="#"><img src="assets/img/logo.png" alt="Logo PetFlow" class="logo-img" /></a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="cadastro.html">Cadastro</a>
+      <a href="login.html">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" role="banner" aria-label="Seção principal">
+      <div class="hero-arrow left">&#10094;</div>
+      <div class="hero-content">
+        <h1>PET FLOW</h1>
+        <p>O melhor amigo do homem, sempre alimentado.</p>
+        <a href="Sobre.html" class="btn">Saiba Mais</a>
+      </div>
+      <div class="hero-arrow right">&#10095;</div>
+    </section>
+
+    <!-- CARDS DE IMAGENS -->
+    <section class="games">
+      <div class="game-cards">
+        <div class="card"><img src="https://www.petz.com.br/blog/wp-content/uploads/2019/04/quantas-vezes-o-cachorro-deve-comer-por-dia.jpg" alt="Cachorro 1" loading="lazy"></div>
+        <div class="card"><img src="https://fly.metroimg.com/upload/q_85,w_700/https://uploads.metroimg.com/wp-content/uploads/2020/08/17135404/cachorro-fofo-comendo-na-tigela-de-comida_23-2148332417.jpg" alt="Cachorro 2" loading="lazy"></div>
+        <div class="card"><img src="https://blog-static.petlove.com.br/wp-content/uploads/2021/07/Cachorros-comendo.jpg" alt="Cachorro 3" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre-wrapper">
+      <div class="sobre-section">
+        <h1>SOBRE O PET FLOW</h1>
+        <p>Qual o propósito do projeto?</p>
+      </div>
+      <div class="text-image-container">
+        <div class="text-container">
+          <h2>O que é o Pet Flow?</h2>
+          <p>O Pet Flow é um projeto que visa melhorar a qualidade de vida dos pets, promovendo o bem-estar animal com tecnologias que garantem alimentação automática e cuidado constante.</p>
+        </div>
+        <div class="image-container">
+          <img src="https://wlpets.com.br/wp-content/uploads/2025/02/Fotos-site-cachorro-comendo.jpg" alt="Imagem PetFlow" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓDIGO DO PROJETO -->
+    <section class="sobre-wrapper">
+      <div class="sobre-section">
+        <h1>CÓDIGO DO PROJETO</h1>
+        <p>Saiba mais sobre o desenvolvimento</p>
+      </div>
+      <div class="text-image-container">
+        <div class="text-container">
+          <h2>index.html</h2>
+          <p>O PetFlow é uma plataforma moderna e acessível para quem ama pets. Oferece cadastro com Google, conteúdos exclusivos e design responsivo. <a href="https://github.com/MatzHen/TCC-Petflow"><b>Saiba mais</b></a></p>
+        </div>
+        <div class="image-container">
+          <a href="#"><img src="assets/img/imgcode/index.html.png" alt="Imagem do código" class="logo-index"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTAGEM -->
+    <section class="sobre-wrapper" id="montagem">
+      <div class="sobre-section">
+        <h1>PROCESSO DE MONTAGEM E COMPONENTES UTILIZADOS</h1>
+        <p>Conheça as etapas de construção do PetFlow e os componentes que deram vida ao projeto</p>
+      </div>
+
+      <div class="montagem-grid" id="montagemGrid">
+        <div class="montagem-card">
+          <img src="https://www.arduino.cc/wiki/static/a2a571381480c1484a4750793b5ad034/4b190/uno-r3-smd.jpg" alt="Planejamento do projeto" loading="lazy">
+          <h3>Arduino UNO</h3>
+          <p>O "cérebro" do nosso protótipo, responsável por toda a lógica e por ordenar os outros componentes eletrônicos.</p>
+        </div>
+        <div class="montagem-card">
+          <img src="https://www.usinainfo.com.br/1022386-thickbox_default/sensor-de-peso-celula-de-carga-50kg-para-arduino.jpg" alt="Montagem eletrônica" loading="lazy">
+          <h3>Sensor de peso</h3>
+          <p>A parte mais importante desse protótipo, detecta o peso da ração que está presente na tigela e manda essa informação para o Hx711.</p>
+        </div>
+        <div class="montagem-card">
+          <video controls poster="assets/img/img_ilustrativa/ilustrativa2.png">
+            <source src="assets/videos/montagem.mp4.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos HTML5.
+          </video>
+          <h3>Montagem</h3>
+          <p>Processo de montagem, programação e calibração</p>
+        </div>
+
+        <!-- Etapas extras ocultas -->
+        <div class="montagem-card hidden">
+          <img src="https://www.makerhero.com/wp-content/uploads/2017/07/SKU119546c.jpg" alt="Integração final" loading="lazy">
+          <h3>Placa Hx711</h3>
+          <p> Um conversor analógico/digital responsável por converter a unidade de peso recebida do sensor de peso/carga.</p>
+        </div>
+         <div class="montagem-card hidden">
+          <img src="https://m.media-amazon.com/images/I/615guzeyTcL.jpg" alt="Integração final" loading="lazy">
+          <h3>Rotor</h3>
+          <p>  Responsável por girar a rosca que movimenta a ração ao receber o sinal de que está acabando a ração na tigela.</p>
+        </div>
+      </div>
+
+      <div class="ver-mais-container">
+        <button id="verMaisBtn" class="login-btn">Ver mais etapas</button>
+      </div>
+
+      <!-- NOVA ÁREA COMPONENTES (inicialmente oculta) -->
+      <div class="componentes-wrapper hidden">
+        <div class="componentes-estrutura">
+          <h2>COMPONENTES DE ESTRUTURA</h2>
+          <ul>
+            <li>Cano PVC</li>
+            <li>Rosca transportadora</li>
+            <li>Tigela</li>
+            <li>Estrutura de suporte lateral</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO MODELO 3D -->
+    <section id="modelo3D">
+      <div class="sobre-section">
+        <h1>MODELO 3D DO PET FLOW</h1>
+        <p>Visualize o modelo 3D completo do projeto para melhor compreensão da estrutura e funcionamento.</p>
+        <div class="estrutura-3d">
+          <model-viewer 
+            src="assets/3d/modelo.glb" 
+            alt="Modelo 3D do Pet Flow" 
+            auto-rotate 
+            camera-controls 
+            ar
+          ></model-viewer>
+        </div>
+      </div>
+    </section>
+  </main>
+<section class="ilustrativa">
+  <h1 class="ilustrativa-title">IMAGENS ILUSTRATIVAS</h1>
+  <div class="ilustrativa-cards">
+    <div class="ilustrativa-card">
+      <img src="assets/img/img_ilustrativa/ilustrativa3.png" alt="Cachorro 1" loading="lazy">
+    </div>
+    <div class="ilustrativa-card">
+      <img src="assets/img/img_ilustrativa/ilustrativa1.png" alt="Cachorro 2" loading="lazy">
+    </div>
+  </div>
+</section>
+<section class="download-pdf">
+  <h2>BAIXAR CODIGO DO ARDUINO</h2>
+  <p>Clique no botão abaixo para fazer o download do PDF.</p>
+
+  <!-- Substitua "petflow.pdf" pelo nome do seu arquivo -->
+  <a href="assets/pdf/petflow.docx" download class="download-btn">
+    Baixar PDF
+  </a>
+</section>
+  <footer>
+    <p>&copy; <span tabindex="0">TCC 2025</span></p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Hero slider
+  const hero = document.querySelector('.hero');
+  const leftArrow = document.querySelector('.hero-arrow.left');
+  const rightArrow = document.querySelector('.hero-arrow.right');
+  const images = [
+    'https://images.unsplash.com/photo-1457144759132-40d119c2f120?fm=jpg&q=60&w=3000',
+    'https://i.redd.it/5mymdoyya0n11.jpg',
+    'https://wallpapers.com/images/hd/pug-dog-animal-gazing-at-dog-food-6pn15hbjx6eyhzik.jpg'
+  ];
+  let currentImage = 0;
+  function updateHero() {
+    hero.style.opacity = '0';
+    setTimeout(() => {
+      hero.style.backgroundImage = `url('${images[currentImage]}')`;
+      hero.style.opacity = '1';
+    }, 300);
+  }
+  leftArrow.addEventListener('click', () => { currentImage = (currentImage - 1 + images.length) % images.length; updateHero(); });
+  rightArrow.addEventListener('click', () => { currentImage = (currentImage + 1) % images.length; updateHero(); });
+  updateHero();
+
+  // Botão "Ver mais etapas"
+  const verMaisBtn = document.getElementById('verMaisBtn');
+  const hiddenCards = document.querySelectorAll('.montagem-card.hidden');
+  const componentesWrapper = document.querySelector('.componentes-wrapper');
+
+  verMaisBtn.addEventListener('click', () => {
+    hiddenCards.forEach(card => card.classList.toggle('hidden'));
+    componentesWrapper.classList.toggle('hidden'); // Alterna visibilidade
+    verMaisBtn.textContent = verMaisBtn.textContent === 'Ver mais etapas' ? 'Ver menos' : 'Ver mais etapas';
+  });
+
+  // Modelo 3D Three.js
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth/800, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setSize(window.innerWidth, 800);
+  document.getElementById('container3D')?.appendChild(renderer.domElement);
+
+  const light = new THREE.DirectionalLight(0xffffff, 1);
+  light.position.set(10,10,10);
+  scene.add(light);
+
+  const loader = new THREE.GLTFLoader();
+  loader.load('assets/3d/modelo.glb', function(gltf){
+    scene.add(gltf.scene);
+    animate();
+  });
+
+  camera.position.z = 5;
+  function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+});
+(function(d){
+    var s = d.createElement("script");
+    s.setAttribute("data-account", "YOUR-ACCOUNT-ID");
+
+    /* PERSONALIZAÇÃO */
+    s.setAttribute("data-position", "bottom-right");   // posição discreta
+    s.setAttribute("data-size", "small");              // botão reduzido
+    s.setAttribute("data-icon", "accessibility");      // ícone minimalista
+    s.setAttribute("data-color", "#FFD700");           // amarelo PetFlow
+    s.setAttribute("data-type", "2");                  // estilo minimalista
+
+    s.src = "https://cdn.userway.org/widget.js";
+    (d.body || d.head).appendChild(s);
+})(document);
+</script>
+<!-- VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<noscript>Ative o JavaScript para acessar o recurso de acessibilidade.</noscript>
+
+</body>
+</html>
